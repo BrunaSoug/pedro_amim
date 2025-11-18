@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedro Amim - Conteúdo & Estratégia Digital</title>
+    
+    <link rel="icon" href="/images/favicon.ico" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #fff;
+        }
+        
+        .blob-btn {
+            z-index: 1;
+            position: relative;
+            padding: 20px 46px;
+            text-align: center;
+            text-transform: uppercase;
+            color: #8B5CF6;
+            background-color: transparent;
+            outline: none;
+            border: none;
+            transition: color 0.5s;
+            cursor: pointer;
+            border-radius: 30px;
+            }
+
+            .blob-btn:before {
+            content: "";
+            z-index: 1;
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            border: 2px solid #8B5CF6;
+            border-radius: 30px;
+            }
+
+            .blob-btn:after {
+            content: "";
+            z-index: -2;
+            position: absolute;
+            left: 3px;
+            top: 3px;
+            width: 100%;
+            height: 100%;
+            transition: all 0.3s 0.2s;
+            border-radius: 30px;
+            }
+
+            .blob-btn:hover {
+            color: #FFFFFF;
+            border-radius: 30px;
+            }
+
+            .blob-btn:hover:after {
+            transition: all 0.3s;
+            left: 0;
+            top: 0;
+            border-radius: 30px;
+            }
+
+            .blob-btn__inner {
+            z-index: -1;
+            overflow: hidden;
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            background: #050505;
+            }
+
+            .blob-btn__blobs {
+            position: relative;
+            display: block;
+            height: 100%;
+            filter: url("#goo");
+            }
+
+            .blob-btn__blob {
+            position: absolute;
+            top: 2px;
+            width: 25%;
+            height: 100%;
+            background: #8B5CF6;
+            border-radius: 100%;
+            transform: translate3d(0, 150%, 0) scale(1.7);
+            transition: transform 0.45s;
+            }
+
+            @supports (filter: url("#goo")) {
+            .blob-btn__blob {
+                transform: translate3d(0, 150%, 0) scale(1.4);
+            }
+            }
+
+            .blob-btn__blob:nth-child(1) {
+            left: 0%;
+            transition-delay: 0s;
+            }
+
+            .blob-btn__blob:nth-child(2) {
+            left: 30%;
+            transition-delay: 0.08s;
+            }
+
+            .blob-btn__blob:nth-child(3) {
+            left: 60%;
+            transition-delay: 0.16s;
+            }
+
+            .blob-btn__blob:nth-child(4) {
+            left: 90%;
+            transition-delay: 0.24s;
+            }
+
+            .blob-btn:hover .blob-btn__blob {
+            transform: translateZ(0) scale(1.7);
+            }
+
+            @supports (filter: url("#goo")) {
+            .blob-btn:hover .blob-btn__blob {
+                transform: translateZ(0) scale(1.4);
+            }
+            }
+        
+        .comparison-bar-bg {
+            background-color: #27272a;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 3rem;
+        }
+        .comparison-bar {
+            height: 100%;
+            border-radius: 8px;
+            width: 0%;
+            transition: width 1.5s ease-out;
+            white-space: nowrap;
+            padding-left: 1rem;
+            padding-right: 1rem;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-black text-white antialiased overflow-x-hidden">
+
+    <svg class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <defs>
+            <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 4.315 1.847 6.039l-1.106 4.057 4.144-1.085zM11.9 6.11c-.53 0-1.03.208-1.41.592-.38.383-.59.882-.59 1.41v.003c0 .53.209 1.03.59 1.41.38.384.88.592 1.41.592.53 0 1.03-.208 1.41-.592.38-.383.59-.88.59-1.41v-.003c0-.53-.209-1.03-.59-1.41-.38-.384-.88-.592-1.41-.592zm0 4.13c-.53 0-1.03.208-1.41.592-.38.383-.59.882-.59 1.41v.003c0 .53.209 1.03.59 1.41.38.384.88.592 1.41.592.53 0 1.03-.208 1.41-.592.38-.383.59-.88.59-1.41v-.003c0-.53-.209-1.03-.59-1.41-.38-.384-.88-.592-1.41-.592zm0 4.13c-.53 0-1.03.208-1.41.592-.38.383-.59.882-.59 1.41v.003c0 .53.209 1.03.59 1.41.38.384.88.592 1.41.592.53 0 1.03-.208 1.41-.592.38-.383.59-.88.59-1.41v-.003c0-.53-.209-1.03-.59-1.41-.38-.384-.88-.592-1.41-.592z"></path>
+            </symbol>
+            <symbol id="icon-instagram" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.172.053 1.902.218 2.62.492.78.28 1.424.64 2.068 1.284.645.645 1.005 1.288 1.284 2.068.275.718.44 1.448.492 2.62.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.053 1.172-.218 1.902-.492 2.62-.28.78-.64 1.424-1.284 2.068-.645.645-1.288 1.005-2.068 1.284-.718.275-1.448.44-2.62.492-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.172-.053-1.902-.218-2.62-.492-.78-.28-1.424-.64-2.068-1.284-.645-.645-1.005-1.288-1.284-2.068-.275-.718-.44-1.448-.492-2.62-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.053-1.172.218-1.902.492-2.62.28-.78.64-1.424 1.284-2.068.645-.645 1.288-1.005 2.068-1.284.718-.275 1.448-.44 2.62.492 1.266-.058 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-1.28.058-2.148.278-2.91.588-.78.31-1.46.72-2.122 1.382s-1.072 1.342-1.382 2.122c-.31.762-.53 1.63-.588 2.91-.058 1.28-.072 1.688-.072 4.947s.014 3.667.072 4.947c.058 1.28.278 2.148.588 2.91.31.78.72 1.46 1.382 2.122s1.342 1.072 2.122 1.382c.762.31 1.63.53 2.91.588 1.28.058 1.688.072 4.947.072s3.667-.014 4.947-.072c1.28-.058 2.148-.278 2.91-.588.78-.31 1.46-.72 2.122-1.382s1.072-1.342 1.382-2.122c.31-.762.53-1.63.588-2.91.058-1.28.072-1.688.072-4.947s-.014-3.667-.072-4.947c-.058-1.28-.278-2.148-.588-2.91-.31-.78-.72-1.46-1.382-2.122s-1.342-1.072-2.122-1.382c-.762-.31-1.63-.53-2.91-.588-1.28-.058-1.688-.072-4.947-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.791-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.44-.645 1.44-1.44s-.645-1.44-1.44-1.44z"></path>
+            </symbol>
+            <symbol id="icon-video" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.586 14.586a2 2 0 01-2.828 0L10 12.828l-1.758 1.758a2 2 0 01-2.828-2.828L7.172 10 5.414 8.242a2 2 0 012.828-2.828L10 7.172l1.758-1.758a2 2 0 012.828 2.828L12.828 10l1.758 1.758a2 2 0 010 2.828z" />
+            </symbol>
+            <symbol id="icon-zap" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5.2m0 0l2.28-2.28a.5.5 0 01.707.707l-2.28 2.28H17a1 1 0 011 1v2a1 1 0 01-1 1h-2.08l2.28 2.28a.5.5 0 01-.707.707l-2.28-2.28V18a1 1 0 01-1 1h-2a1 1 0 01-1-1v-5.2m0 0l-2.28 2.28a.5.5 0 01-.707-.707l2.28-2.28H3a1 1 0 01-1-1V8a1 1 0 011-1h2.08L2.72 4.72a.5.5 0 01.707-.707l2.28 2.28V2a1 1 0 011-1h2z" clip-rule="evenodd" />
+            </symbol>
+            <symbol id="icon-social" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013-3c.09 0 .179.012.268.028a5.94 5.94 0 00.482-.934z" />
+            </symbol>
+            <symbol id="icon-strategy" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zM5.5 10a.5.5 0 000 1h4.5a.5.5 0 000-1H5.5zM10 5.5a.5.5 0 01.5.5v4.5a.5.5 0 01-1 0V6a.5.5 0 01.5-.5z" clip-rule="evenodd" />
+            </symbol>
+        </defs>
+    </svg>
+
+    <svg class="hidden" xmlns="http://www.w3.org/2000/svg" version="1.1">
+        <defs>
+            <filter id="goo">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
+            <feBlend in="SourceGraphic" in2="goo" />
+            </filter>
+        </defs>
+    </svg>
+
+    <header class="fixed top-0 left-0 w-full z-50 p-6 flex justify-between items-center transition-all duration-300 bg-gradient-to-b from-black via-black/80 to-transparent">
+        <a href="#" aria-label="Página Inicial - Pedro Amim">
+            <img src="/images/PA_logopreview.png" alt="Logo Pedro Amim" class="h-9 md:h-20 w-auto">
+        </a>
+
+        <button onclick="redirectToWhatsApp()" class="blob-btn !py-2 !px-5 !text-sm !font-semibold">
+            Entrar em Contato
+            <span class="blob-btn__inner">
+                <span class="blob-btn__blobs">
+                    <span class="blob-btn__blob"></span>
+                    <span class="blob-btn__blob"></span>
+                    <span class="blob-btn__blob"></span>
+                    <span class="blob-btn__blob"></span>
+                </span>
+            </span>
+        </button>
+    </header>
+
+    <main class="px-6 md:px-12 max-w-7xl mx-auto">
+        <section class="min-h-screen flex items-center pt-32 pb-16 md:pt-28">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="max-w-2xl">
+                    <h2 class="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tighter">
+                        A Próxima Estratégia da sua Marca
+                    </h2>
+                    <p class="text-lg md:text-2xl text-gray-400 mt-6">
+                        De Videomaker a Estrategista Digital. Soluções completas para posicionar seu conteúdo e escalar seu negócio.
+                    </p>
+                    <button onclick="redirectToWhatsApp()" class="blob-btn mt-10 flex items-center justify-center gap-3 !text-lg md:!text-xl !font-bold">
+                        <svg class="w-6 h-6" fill="currentColor"><use href="#icon-whatsapp"></use></svg>
+                        Vamos Começar?
+                        <span class="blob-btn__inner">
+                            <span class="blob-btn__blobs">
+                                <span class="blob-btn__blob"></span>
+                                <span class="blob-btn__blob"></span>
+                                <span class="blob-btn__blob"></span>
+                                <span class="blob-btn__blob"></span>
+                            </span>
+                        </span>
+                    </button>
+                </div>
+                <div class="flex items-center justify-center">
+                    <div class="w-full h-96 bg-gray-900 rounded-2xl shadow-2xl overflow-hidden">
+                        <img src="https://source.unsplash.com/600x400/?videographer,portrait" alt="Pedro Amim" class="w-full h-full object-cover opacity-80">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="social-proof" class="py-24">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div>
+                    <h3 class="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-blue-500 mb-2">
+                        <span id="counter-1">0</span>+
+                    </h3>
+                    <p class="text-xl text-gray-400">Projetos Entregues</p>
+                </div>
+                <div>
+                    <h3 class="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-blue-500 mb-2">
+                        <span id="counter-2">0</span>M+
+                    </h3>
+                    <p class="text-xl text-gray-400">Visualizações Geradas</p>
+                </div>
+                <div>
+                    <h3 class="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-blue-500 mb-2">
+                        <span id="counter-3">0</span>+
+                    </h3>
+                    <p class="text-xl text-gray-400">Clientes Satisfeitos</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-20 space-y-16">
+
+            <div class="space-y-6">
+                <h3 class="text-2xl md:text-3xl font-bold">Vídeomaker</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div onclick="redirectToWhatsApp('Vídeomaker: Roteiros')" class="service-card group">
+                        <img src="https://source.unsplash.com/400x200/?screenwriting,notes" alt="Roteiros" class="card-image">
+                        <div class="p-6">
+                            <svg class="card-icon"><use href="#icon-video"></use></svg>
+                            <h4 class="card-title">Planejamento e Roteiros</h4>
+                            <p class="card-description">Planejar e criar roteiros visuais para vídeos, alinhados ao storytelling da marca.</p>
+                        </div>
+                    </div>
+                    <div onclick="redirectToWhatsApp('Vídeomaker: Captação')" class="service-card group">
+                        <img src="https://source.unsplash.com/400x200/?camera,lens" alt="Captação" class="card-image">
+                        <div class="p-6">
+                            <svg class="card-icon"><use href="#icon-video"></use></svg>
+                            <h4 class="card-title">Operação e Captação</h4>
+                            <p class="card-description">Operar câmeras, iluminação e equipamentos de áudio. Captar imagens e sons de acordo com o briefing.</p>
+                        </div>
+                    </div>
+                    <div onclick="redirectToWhatsApp('Vídeomaker: Edição')" class="service-card group">
+                        <img src="https://source.unsplash.com/400x200/?video,editing,timeline" alt="Edição" class="card-image">
+                        <div class="p-6">
+                            <svg class="card-icon"><use href="#icon-video"></use></svg>
+                            <h4 class="card-title">Edição e Pós-produção</h4>
+                            <p class="card-description">Cortes, ajustes de cor, trilha sonora, legendas, efeitos visuais e transições.</p>
+                        </div>
+                    </div>
+                    <div onclick="redirectToWhatsApp('Vídeomaker: Plataformas')" class="service-card group">
+                        <img src="https://source.unsplash.com/400x200/?social,media,apps" alt="Plataformas" class="card-image">
+                        <div class="p-6">
+                            <svg class="card-icon"><use href="#icon-video"></use></svg>
+                            <h4 class="card-title">Adequação de Plataforma</h4>
+                            <p class="card-description">Garantir que os vídeos estejam adequados e otimizados para cada plataforma.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <h3 class="text-2xl md:text-3xl font-bold">Storymaker</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div onclick="redirectToWhatsApp('Storymaker: Edição Rápida')" class="service-card group">
+                        <img src="https://source.unsplash.com/400x200/?smartphone,video" alt="Edição Rápida" class="card-image">
+                        <div class="p-6">
+                            <svg class="card-icon"><use href="#icon-zap"></use></svg>
+                            <h4 class="card-title">Edição Rápida</h4>
+                            <p class="card-description">As mesmas funções do videomaker, porém com foco em edições ágeis e dinâmicas.</p>
+                        </div>
+                    </div>
+                    <div onclick="redirectToWhatsApp('Storymaker: Tempo Real')" class="service-card group">
+                        <img src="https://source.unsplash.com/400x200/?live,streaming,event" alt="Tempo Real" class="card-image">
+                        <div class="p-6">
+                            <svg class="card-icon"><use href="#icon-zap"></use></svg>
+                            <h4 class="card-title">Postagem em Tempo Real</h4>
+                            <p class="card-description">Ideal para cobertura de eventos, bastidores e dia a dia, mantendo a audiência engajada no "agora".</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <h3 class="text-2xl md:text-3xl font-bold">Social Media</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div onclick="redirectToWhatsApp('Social Media: Estratégia')" class="service-card group">
+                        <img src="https://source.unsplash.com/400x200/?content,strategy" alt="Estratégia" class="card-image">
+                        <div class="p-6">
+                            <svg class="card-icon"><use href="#icon-social"></use></svg>
+                            <h4 class="card-title">Estratégia de Conteúdo</h4>
+                            <p class="card-description">Criar estratégias de conteúdo alinhadas aos objetivos da empresa e gerenciar perfis.</p>
+                        </div>
+                    </div>
+                    <div onclick="redirectToWhatsApp('Social Media: Produção')" class="service-card group">
+                        <img src="https://source.unsplash.com/400x200/?calendar,planning" alt="Produção" class="card-image">
+                        <div class="p-6">
+                            <svg class="card-icon"><use href="#icon-social"></use></svg>
+                            <h4 class="card-title">Produção e Calendário</h4>
+                            <p class="card-description">Produzir textos, imagens, vídeos e legendas. Planejar calendário editorial e campanhas.</p>
+                        </div>
+                    </div>
+                    <div onclick="redirectToWhatsApp('Social Media: Métricas')" class="service-card group">
+                        <img src="https://source.unsplash.com/400x200/?analytics,dashboard" alt="Métricas" class="card-image">
+                        <div class="p-6">
+                            <svg class="card-icon"><use href="#icon-social"></use></svg>
+                            <h4 class="card-title">Análise de Métricas</h4>
+                            <p class="card-description">Analisar KPIs (alcance, engajamento, conversões) para otimizar resultados.</p>
+                        </div>
+                    </div>
+                    <div onclick="redirectToWhatsApp('Social Media: Interação')" class="service-card group">
+                        <img src="https://source.unsplash.com/400x200/?community,chat" alt="Interação" class="card-image">
+                        <div class="p-6">
+                            <svg class="card-icon"><use href="#icon-social"></use></svg>
+                            <h4 class="card-title">Interação e Comunidade</h4>
+                            <p class="card-description">Interagir com o público: responder comentários, mensagens e feedbacks.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="space-y-6">
+                <h3 class="text-2xl md:text-3xl font-bold">Planejamento Estratégico</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div onclick="redirectToWhatsApp('Planejamento: Metas')" class="service-card group">
+                        <img src="https://source.unsplash.com/400x200/?target,goals" alt="Metas" class="card-image">
+                        <div class="p-6">
+                            <svg class="card-icon"><use href="#icon-strategy"></use></svg>
+                            <h4 class="card-title">Objetivo e Metas</h4>
+                            <p class="card-description">Definição do Objetivo Central e Metas de curto, médio e longo prazo.</p>
+                        </div>
+                    </div>
+                    <div onclick="redirectToWhatsApp('Planejamento: MVV')" class="service-card group">
+                        <img src="https://source.unsplash.com/400x200/?mission,values" alt="MVV" class="card-image">
+                        <div class="p-6">
+                            <svg class="card-icon"><use href="#icon-strategy"></use></svg>
+                            <h4 class="card-title">Missão, Visão e Valores</h4>
+                            <p class="card-description">Criar ou atualizar a Missão, Visão e Valores da empresa para guiar a comunicação.</p>
+                        </div>
+                    </div>
+                    <div onclick="redirectToWhatsApp('Planejamento: PUV')" class="service-card group">
+                        <img src="https://source.unsplash.com/400x200/?unique,value" alt="PUV" class="card-image">
+                        <div class="p-6">
+                            <svg class="card-icon"><use href="#icon-strategy"></use></svg>
+                            <h4 class="card-title">Posicionamento e PUV</h4>
+                            <p class="card-description">Definir o Posicionamento Único e a Proposta Única de Valor (PUV).</p>
+                        </div>
+                    </div>
+                    <div onclick="redirectToWhatsApp('Planejamento: Personas')" class="service-card group">
+                        <img src="https://source.unsplash.com/400x200/?customer,persona" alt="Personas" class="card-image">
+                        <div class="p-6">
+                            <svg class="card-icon"><use href="#icon-strategy"></use></svg>
+                            <h4 class="card-title">Personas e Público-Alvo</h4>
+                            <p class="card-description">Mapeamento detalhado do público-alvo e criação das personas ideais.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="text-center py-20 px-6 bg-gray-900/50 rounded-2xl my-24">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">
+                    Transforme sua Estratégia de Conteúdo
+                </h2>
+                <p class="text-lg md:text-xl text-gray-400 mt-6">
+                    Cada serviço é pensado para se adaptar à sua necessidade, desde a captação até a análise de métricas.
+                </p>
+                <button onclick="redirectToWhatsApp('Sobre Estratégia')" class="blob-btn mt-10 flex items-center justify-center gap-3 !text-lg !font-bold mx-auto">
+                    <svg class="w-6 h-6" fill="currentColor"><use href="#icon-strategy"></use></svg>
+                    Analisar meu Perfil
+                    <span class="blob-btn__inner">
+                        <span class="blob-btn__blobs">
+                            <span class="blob-btn__blob"></span>
+                            <span class="blob-btn__blob"></span>
+                            <span class="blob-btn__blob"></span>
+                            <span class="blob-btn__blob"></span>
+                        </span>
+                    </span>
+                </button>
+            </div>
+        </section>
+
+        <section id="comparison-chart" class="py-24">
+            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-center mb-4">A Diferença de um Profissional</h2>
+            <p class="text-lg text-gray-400 mb-12 max-w-2xl mx-auto text-center">Veja o impacto na frequência e qualidade das postagens ao contratar um videomaker dedicado.</p>
+            
+            <div class="space-y-8 max-w-4xl mx-auto">
+                <div class_alias="mb-4">
+                    <span class="text-xl font-semibold mb-2 block">Postagens com Videomaker</span>
+                    <div class="comparison-bar-bg w-full">
+                        <div id="bar-with-vm" class="comparison-bar bg-gradient-to-r from-violet-500 to-blue-500">
+                            <span class="text-lg font-bold" id="bar-with-vm-text"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class_alias="mb-4">
+                    <span class="text-xl font-semibold mb-2 block">Postagens sem Videomaker</span>
+                    <div class="comparison-bar-bg w-full">
+                        <div id="bar-without-vm" class="comparison-bar bg-gradient-to-r from-gray-600 to-gray-400">
+                            <span class="text-lg font-bold" id="bar-without-vm-text"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="instagram-feed" class="py-24 text-center">
+            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">Meus Últimos Vídeos</h2>
+            <p class="text-lg text-gray-400 mb-12 max-w-2xl mx-auto">Acompanhe meu dia a dia e veja mais do meu portfólio de Reels e Stories.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <a href="https://instagram.com/SEU_USUARIO_AQUI" target="_blank" class="group aspect-[9/16] block bg-gray-900 rounded-lg overflow-hidden relative">
+                    <img src="https://source.unsplash.com/300x533/?portrait,fashion" alt="Vídeo Story/Reels 1" class="w-full h-full object-cover transition-all duration-300 group-hover:scale-110 group-hover:opacity-70">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40">
+                        <svg class="w-12 h-12 text-white"><use href="#icon-instagram"></use></svg>
+                    </div>
+                </a>
+                <a href="https://instagram.com/SEU_USUARIO_AQUI" target="_blank" class="group aspect-[9/16] block bg-gray-900 rounded-lg overflow-hidden relative">
+                    <img src="https://source.unsplash.com/300x533/?videography,event" alt="Vídeo Story/Reels 2" class="w-full h-full object-cover transition-all duration-300 group-hover:scale-110 group-hover:opacity-70">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40">
+                        <svg class="w-12 h-12 text-white"><use href="#icon-instagram"></use></svg>
+                    </div>
+                </a>
+                <a href="https://instagram.com/SEU_USUARIO_AQUI" target="_blank" class="group aspect-[9/16] block bg-gray-900 rounded-lg overflow-hidden relative">
+                    <img src="https://source.unsplash.com/300x533/?product,video" alt="Vídeo Story/Reels 3" class="w-full h-full object-cover transition-all duration-300 group-hover:scale-110 group-hover:opacity-70">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40">
+                        <svg class="w-12 h-12 text-white"><use href="#icon-instagram"></use></svg>
+                    </div>
+                </a>
+            </div>
+            
+            <button onclick="window.open('https://instagram.com/SEU_USUARIO_AQUI', '_blank')" class="blob-btn mt-12 flex items-center justify-center gap-3 !text-lg !font-bold mx-auto">
+                <svg class="w-6 h-6" fill="currentColor"></svg>
+                Ver Todos os Vídeos
+                <span class="blob-btn__inner">
+                    <span class="blob-btn__blobs">
+                        <span class="blob-btn__blob"></span>
+                        <span class="blob-btn__blob"></span>
+                        <span class="blob-btn__blob"></span>
+                        <span class="blob-btn__blob"></span>
+                    </span>
+                </span>
+            </button>
+        </section>
+
+    </main>
+    
+    <section class="text-center py-24 px-6 bg-gray-900 mt-16">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight max-w-3xl mx-auto">
+                Pronto para elevar o nível do seu conteúdo?
+            </h2>
+            <p class="text-lg md:text-xl text-gray-400 mt-6 max-w-2xl mx-auto">
+                Vamos conversar sobre como meu trabalho pode impulsionar seu negócio. Sem compromisso, apenas estratégia.
+            </p>
+            <button onclick="redirectToWhatsApp()" class="blob-btn mt-10 flex items-center justify-center gap-3 !text-lg md:!text-xl !font-bold mx-auto">
+                <svg class="w-6 h-6" fill="currentColor"><use href="#icon-whatsapp"></use></svg>
+                Fale Comigo no WhatsApp
+                <span class="blob-btn__inner">
+                    <span class="blob-btn__blobs">
+                        <span class="blob-btn__blob"></span>
+                        <span class="blob-btn__blob"></span>
+                        <span class="blob-btn__blob"></span>
+                        <span class="blob-btn__blob"></span>
+                    </span>
+                </span>
+            </button>
+        </div>
+    </section>
+
+    <footer class="text-center p-10 border-t border-gray-900 text-gray-600">
+        <p>© 2025 Pedro Amim. Todos os direitos reservados.</p>
+        <p class="text-sm mt-2">Design e Estratégia</p>
+    </footer>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    backgroundColor: theme => ({
+                        ...theme('colors'),
+                        'white-5': 'rgba(255, 255, 255, 0.05)',
+                    }),
+                    borderColor: theme => ({
+                        ...theme('colors'),
+                        'white-10': 'rgba(255, 255, 255, 0.1)',
+                    }),
+                }
+            }
+        }
+
+        const serviceCards = document.querySelectorAll('.service-card');
+        serviceCards.forEach(card => {
+            card.className += " overflow-hidden rounded-2xl bg-white/5 border border-white/10 shadow-lg transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:border-violet-500/50 cursor-pointer backdrop-blur-md";
+        });
+
+        const cardImages = document.querySelectorAll('.card-image');
+        cardImages.forEach(img => {
+            img.className += " w-full h-36 object-cover opacity-90 group-hover:opacity-100 transition-opacity";
+        });
+
+        const cardIcons = document.querySelectorAll('.card-icon');
+        cardIcons.forEach(icon => {
+            icon.className += " w-8 h-8 mb-4 text-violet-400 group-hover:text-violet-300 transition-colors";
+        });
+
+        const cardTitles = document.querySelectorAll('.card-title');
+        cardTitles.forEach(title => {
+            title.className += " font-bold text-xl mb-3 text-white transition-all";
+        });
+
+        const cardDescriptions = document.querySelectorAll('.card-description');
+        cardDescriptions.forEach(desc => {
+            desc.className += " text-gray-400 text-sm group-hover:text-gray-300 transition-all";
+        });
+
+
+        function redirectToWhatsApp(service = '') {
+            const phoneNumber = '5522999101714';
+            let message;
+
+            if (service) {
+                message = `Olá, Pedro! Vi seu portfólio e gostaria de saber mais sobre o serviço de ${service}.`;
+            } else {
+                message = 'Olá, Pedro! Vi seu portfólio e gostaria de saber mais sobre seus serviços.';
+            }
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+
+
+        function animateCount(element, target, duration, isMoney = false, isMillions = false) {
+            let start = 0;
+            let end = target;
+            let range = end - start;
+            let current = start;
+            let increment = end > start ? 1 : -1;
+            let stepTime = Math.abs(Math.floor(duration / range));
+            
+            if (range > 1000) {
+                increment = Math.ceil(range / (duration / 10));
+                stepTime = 10;
+            }
+
+            let timer = setInterval(() => {
+                current += increment;
+                if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
+                    current = end;
+                    clearInterval(timer);
+                }
+                
+                let text = Math.floor(current);
+                element.textContent = text;
+            }, stepTime);
+        }
+
+        const counterSection = document.getElementById('social-proof');
+        let hasAnimated = false;
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !hasAnimated) {
+                    hasAnimated = true;
+                    animateCount(document.getElementById('counter-1'), 50, 2000);
+                    animateCount(document.getElementById('counter-2'), 10, 2000);
+                    animateCount(document.getElementById('counter-3'), 30, 2000);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(counterSection);
+
+
+        const chartSection = document.getElementById('comparison-chart');
+        let chartHasAnimated = false;
+
+        const chartObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !chartHasAnimated) {
+                    chartHasAnimated = true;
+                    
+                    const postsComVM = 12;
+                    const postsSemVM = 3;
+                    const maxPosts = 15;
+                    
+                    const barWithVm = document.getElementById('bar-with-vm');
+                    const barWithoutVm = document.getElementById('bar-without-vm');
+                    const textWithVm = document.getElementById('bar-with-vm-text');
+                    const textWithoutVm = document.getElementById('bar-without-vm-text');
+
+                    const percentWithVm = (postsComVM / maxPosts) * 100;
+                    const percentWithoutVm = (postsSemVM / maxPosts) * 100;
+                    
+                    barWithVm.style.width = `${percentWithVm}%`; 
+                    barWithoutVm.style.width = `${percentWithoutVm}%`;
+
+                    textWithVm.textContent = `${postsComVM} Posts/Mês`;
+                    textWithoutVm.textContent = `${postsSemVM} Posts/Mês`;
+                }
+            });
+        }, { threshold: 0.5 });
+
+        chartObserver.observe(chartSection);
+
+    </script>
+</body>
+</html>
